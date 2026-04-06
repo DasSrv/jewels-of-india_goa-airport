@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Jewels of India | Goa Airport | Luxury Indian Jewelry</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;--gold-light:#e8c97a;--gold-pale:#f7f0dc;
+  --dark:#0d0a06;--dark2:#1a1208;--dark3:#251a0a;
+  --cream:#faf6ee;--text:#2c1f0a;--muted:#8a7355;
+  --r:14px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden;width:100%}
+img{max-width:100%;height:auto;display:block}
+
+/* ══ NAV ══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:14px clamp(16px,4vw,44px);display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:transparent}
+nav.scrolled{background:rgba(13,10,6,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px clamp(16px,4vw,44px);border-bottom:1px solid rgba(201,168,76,.12)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3.5vw,1.45rem);font-weight:700;color:var(--gold);letter-spacing:.1em;text-decoration:none;white-space:nowrap}
+.nav-right{display:flex;align-items:center;gap:clamp(14px,3vw,30px)}
+.nav-links{display:flex;gap:clamp(14px,2.5vw,28px);align-items:center}
+.nav-links a{color:rgba(255,255,255,.7);font-size:clamp(.72rem,.9vw,.82rem);font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-size:clamp(.7rem,.85vw,.78rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:clamp(8px,1.2vw,10px) clamp(14px,2vw,20px);border-radius:50px;text-decoration:none;transition:all .3s;white-space:nowrap}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,.4)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;-webkit-tap-highlight-color:transparent}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+
+/* Mobile nav drawer */
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:998;background:rgba(13,10,6,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:80px 24px 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,6vw,2rem);font-weight:600;color:rgba(255,255,255,.8);text-decoration:none;letter-spacing:.08em;transition:color .2s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu .m-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:13px 32px;border-radius:50px;margin-top:8px}
+
+/* ══ HERO ══ */
+#hero{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#three-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,10,6,.25) 0%,rgba(13,10,6,.82) 65%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:80px clamp(16px,5vw,40px) 60px;max-width:min(800px,92vw);width:100%}
+.logo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:clamp(18px,4vw,28px)}
+.logo-emblem{width:clamp(60px,12vw,80px);height:clamp(60px,12vw,80px);border-radius:50%;border:2px solid var(--gold);background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo-emblem svg{width:clamp(34px,7vw,46px);height:clamp(34px,7vw,46px)}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,9vw,5rem);font-weight:700;color:#fff;letter-spacing:.06em;line-height:1;text-shadow:0 2px 40px rgba(201,168,76,.3)}
+.logo-sub{font-size:clamp(.6rem,1.8vw,.72rem);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(.95rem,2.8vw,1.35rem);font-style:italic;color:rgba(255,255,255,.7);margin-bottom:clamp(22px,4vw,36px);line-height:1.65;padding:0 8px}
+.hero-divider{width:clamp(80px,20vw,120px);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto clamp(22px,4vw,36px)}
+.hero-btns{display:flex;gap:clamp(10px,2vw,14px);justify-content:center;flex-wrap:wrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);font-weight:700;font-size:clamp(.78rem,1.8vw,.88rem);letter-spacing:.08em;text-transform:uppercase;padding:clamp(12px,2vw,14px) clamp(22px,4vw,30px);border-radius:50px;text-decoration:none;border:none;cursor:pointer;transition:all .3s;box-shadow:0 6px 28px rgba(201,168,76,.35);display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(201,168,76,.55)}
+.btn-outline{color:var(--gold);font-weight:600;font-size:clamp(.78rem,1.8vw,.88rem);letter-spacing:.08em;text-transform:uppercase;padding:clamp(11px,2vw,13px) clamp(20px,4vw,28px);border-radius:50px;text-decoration:none;border:1.5px solid rgba(201,168,76,.5);transition:all .3s;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.scroll-hint{position:absolute;bottom:clamp(16px,4vw,30px);left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.55}
+.scroll-hint span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.scroll-line{width:1px;height:clamp(28px,5vw,40px);background:linear-gradient(180deg,var(--gold),transparent);animation:scrollAnim 1.8s infinite}
+@keyframes scrollAnim{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:top}}
+
+/* ══ SHARED ══ */
+.sec{padding:clamp(50px,8vw,90px) clamp(16px,5vw,44px)}
+.sec-label{text-align:center;font-size:clamp(.62rem,.9vw,.7rem);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sec-title{text-align:center;font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,5vw,3.2rem);font-weight:600;color:var(--cream);margin-bottom:14px;line-height:1.2}
+.sec-sub{text-align:center;color:rgba(255,255,255,.5);font-size:clamp(.82rem,1.5vw,.9rem);max-width:520px;margin:0 auto clamp(36px,6vw,56px);line-height:1.8}
+.gold-rule{display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:clamp(32px,5vw,50px)}
+.gold-rule::before,.gold-rule::after{content:'';height:1px;width:clamp(40px,8vw,80px);background:linear-gradient(90deg,transparent,var(--gold))}
+.gold-rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.gr-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+
+/* ══ ABOUT ══ */
+.about-bg{background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,70px);align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;height:clamp(260px,40vw,480px);object-fit:cover;border-radius:4px}
+.about-img-frame{position:absolute;inset:-12px;border:1.5px solid rgba(201,168,76,.25);border-radius:4px;pointer-events:none}
+.about-accent{position:absolute;bottom:clamp(-14px,-2vw,-20px);right:clamp(-14px,-2vw,-20px);width:clamp(120px,14vw,160px);height:clamp(120px,14vw,160px);border-radius:3px;background:linear-gradient(135deg,var(--dark3),var(--dark2));border:1px solid rgba(201,168,76,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.about-accent-n{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--gold);line-height:1}
+.about-accent-l{font-size:clamp(.55rem,.7vw,.62rem);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:5px}
+.about-text .sec-label,.about-text .sec-title{text-align:left}
+.about-text .sec-title{font-size:clamp(1.5rem,3.5vw,2.6rem)}
+.about-text p{color:rgba(255,255,255,.6);font-size:clamp(.82rem,1.4vw,.9rem);line-height:1.9;margin-bottom:14px}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.22);color:var(--gold-light);font-size:clamp(.62rem,.8vw,.72rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:50px}
+
+/* ══ COLLECTIONS ══ */
+.collections-bg{background:var(--dark2)}
+.coll-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
+.cc{position:relative;border-radius:6px;overflow:hidden;cursor:pointer}
+.cc-img{width:100%;height:clamp(220px,28vw,340px);object-fit:cover;transition:transform .6s ease}
+.cc:hover .cc-img{transform:scale(1.07)}
+.cc-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(13,10,6,.93) 100%)}
+.cc-body{position:absolute;bottom:0;left:0;right:0;padding:clamp(16px,2.5vw,24px)}
+.cc-cat{font-size:clamp(.6rem,.75vw,.68rem);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.cc-name{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:600;color:#fff;margin-bottom:5px;line-height:1.2}
+.cc-desc{font-size:clamp(.72rem,.9vw,.78rem);color:rgba(255,255,255,.62);line-height:1.6}
+.cc-border{position:absolute;inset:0;border:1.5px solid transparent;border-radius:6px;transition:border-color .3s;pointer-events:none}
+.cc:hover .cc-border{border-color:rgba(201,168,76,.4)}
+
+/* ══ PRODUCTS ══ */
+.prod-bg{background:var(--dark)}
+.prod-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,20px)}
+.pc{background:var(--dark2);border-radius:10px;overflow:hidden;border:1px solid rgba(201,168,76,.1);transition:all .35s}
+.pc:hover{transform:translateY(-6px);border-color:rgba(201,168,76,.3);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.pc-img{width:100%;height:clamp(140px,16vw,200px);object-fit:cover}
+.pc-body{padding:clamp(12px,1.8vw,18px) clamp(12px,1.8vw,16px) clamp(14px,2vw,20px)}
+.pc-cat{font-size:clamp(.58rem,.7vw,.65rem);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600}
+.pc-name{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,1.6vw,1.2rem);font-weight:600;color:var(--cream);margin-bottom:5px}
+.pc-desc{font-size:clamp(.72rem,.85vw,.78rem);color:rgba(255,255,255,.5);line-height:1.6}
+
+/* ══ AIRPORT ══ */
+.airport{background:linear-gradient(135deg,var(--dark3),var(--dark2));border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);padding:clamp(44px,7vw,70px) clamp(16px,5vw,44px);text-align:center}
+.airport-inner{max-width:700px;margin:0 auto}
+.airport-icon{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:14px}
+.airport h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,4vw,2.4rem);font-weight:600;color:var(--cream);margin-bottom:14px;line-height:1.25}
+.airport p{color:rgba(255,255,255,.55);font-size:clamp(.8rem,1.4vw,.88rem);line-height:1.8;margin-bottom:26px}
+.airport-pills{display:flex;gap:clamp(6px,1.2vw,10px);justify-content:center;flex-wrap:wrap}
+.pill{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:var(--gold-light);font-size:clamp(.68rem,.9vw,.78rem);font-weight:600;padding:7px clamp(12px,2vw,18px);border-radius:50px;letter-spacing:.05em}
+
+/* ══ WHY US ══ */
+.why-bg{background:var(--dark2)}
+.why-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.wc{text-align:center;padding:clamp(22px,3vw,32px) clamp(14px,2vw,20px);border:1px solid rgba(201,168,76,.12);border-radius:10px;background:rgba(201,168,76,.03);transition:all .3s}
+.wc:hover{border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.06);transform:translateY(-4px)}
+.wc-icon{font-size:clamp(1.4rem,3vw,1.8rem);margin-bottom:12px}
+.wc h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,1.8vw,1.15rem);font-weight:600;color:var(--cream);margin-bottom:7px}
+.wc p{font-size:clamp(.72rem,.85vw,.78rem);color:rgba(255,255,255,.5);line-height:1.7}
+
+/* ══ CTA ══ */
+.cta-sec{background:linear-gradient(135deg,#1a1208,#0d0a06);padding:clamp(60px,9vw,90px) clamp(16px,5vw,44px);text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(600px,90vw);height:min(600px,90vw);border-radius:50%;border:1px solid rgba(201,168,76,.08);pointer-events:none}
+.cta-sec::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(400px,60vw);height:min(400px,60vw);border-radius:50%;border:1px solid rgba(201,168,76,.1);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.cta-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,5vw,3.2rem);font-weight:600;color:var(--cream);margin-bottom:14px;line-height:1.2}
+.cta-inner p{color:rgba(255,255,255,.55);font-size:clamp(.82rem,1.5vw,.9rem);line-height:1.8;margin-bottom:30px}
+.cta-btns{display:flex;gap:clamp(10px,2vw,14px);justify-content:center;flex-wrap:wrap}
+.contact-info{margin-top:clamp(24px,4vw,36px);display:flex;gap:clamp(16px,3vw,32px);justify-content:center;flex-wrap:wrap}
+.ci{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.5);font-size:clamp(.74rem,1.2vw,.8rem)}
+.ci-dot{width:30px;height:30px;border-radius:50%;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+
+/* ══ FOOTER ══ */
+footer{background:#080604;padding:clamp(24px,4vw,36px) clamp(16px,5vw,44px) clamp(16px,3vw,24px);border-top:1px solid rgba(201,168,76,.1)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.f-brand{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.3rem);font-weight:700;color:var(--gold);letter-spacing:.12em}
+.f-links{display:flex;gap:clamp(12px,2.5vw,24px);flex-wrap:wrap}
+.f-links a{color:rgba(255,255,255,.4);font-size:clamp(.72rem,.9vw,.78rem);text-decoration:none;letter-spacing:.07em;transition:color .2s}
+.f-links a:hover{color:var(--gold)}
+.f-copy{max-width:1100px;margin:clamp(14px,2vw,20px) auto 0;width:100%;text-align:center;color:rgba(255,255,255,.25);font-size:clamp(.62rem,.8vw,.7rem);padding-top:clamp(14px,2vw,20px);border-top:1px solid rgba(255,255,255,.05)}
+
+/* ══ REVEAL ══ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══ TABLET ≤1024px ══ */
+@media(max-width:1024px){
+  .coll-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .about-inner{gap:clamp(24px,4vw,48px)}
+}
+
+/* ══ TABLET PORTRAIT ≤768px ══ */
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .about-inner{grid-template-columns:1fr;gap:clamp(40px,6vw,56px)}
+  .about-text .sec-label,.about-text .sec-title{text-align:center}
+  .about-tags{justify-content:center}
+  .coll-grid{grid-template-columns:1fr;gap:14px}
+  .cc-img{height:clamp(200px,48vw,300px)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-info{flex-direction:column;align-items:center;gap:14px}
+  .footer-inner{flex-direction:column;align-items:center;text-align:center}
+  .f-links{justify-content:center}
+  .about-accent{right:-10px;bottom:-10px}
+}
+
+/* ══ LARGE PHONE ≤600px ══ */
+@media(max-width:600px){
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .why-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .airport-pills{gap:7px}
+}
+
+/* ══ PHONE ≤480px ══ */
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;align-items:center;gap:10px}
+  .btn-gold,.btn-outline{width:100%;max-width:260px;font-size:.82rem}
+  .cta-btns{flex-direction:column;align-items:center}
+  .cta-btns .btn-gold,.cta-btns .btn-outline{width:100%;max-width:260px}
+  .about-accent{display:none}
+  .about-img-frame{inset:-8px}
+}
+
+/* ══ SMALL PHONE ≤380px ══ */
+@media(max-width:380px){
+  .prod-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .f-links{flex-direction:column;align-items:center;gap:10px}
+  .logo-name{letter-spacing:.02em}
+}
+
+/* ══ SHORT SCREENS (landscape phones) ══ */
+@media(max-height:500px) and (orientation:landscape){
+  #hero{min-height:100vw;height:auto;padding:70px 24px 50px}
+  .hero-content{padding:60px clamp(16px,5vw,40px) 40px}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">Jewels of India</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#products">Products</a>
+      <a href="#about">Our Story</a>
+      <a href="#visit">Visit Us</a>
+    </div>
+    <a class="nav-cta" href="#contact">Enquire Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#collections" onclick="closeMenu()">Collections</a>
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#about" onclick="closeMenu()">Our Story</a>
+  <a href="#visit" onclick="closeMenu()">Visit Us</a>
+  <a href="#contact" class="m-cta" onclick="closeMenu()">Enquire Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="logo-wrap">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="23,2 27,16 41,16 30,25 34,39 23,31 12,39 16,25 5,16 19,16" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+          <circle cx="23" cy="23" r="5" fill="#c9a84c" opacity=".7"/>
+          <circle cx="23" cy="23" r="9" fill="none" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+        </svg>
+      </div>
+      <div class="logo-name">Jewels of India</div>
+      <div class="logo-sub">Goa Airport · Est. 2013</div>
+    </div>
+    <div class="hero-tagline">Where Ancient Craftsmanship Meets Timeless Elegance</div>
+    <div class="hero-divider"></div>
+    <div class="hero-btns">
+      <a class="btn-gold" href="#collections">Explore Collections</a>
+      <a class="btn-outline" href="#visit">Find Us at Goa Airport</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about-bg" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&q=85" alt="Indian jewelry craftsmanship">
+      <div class="about-img-frame"></div>
+      <div class="about-accent">
+        <div class="about-accent-n">10+</div>
+        <div class="about-accent-l">Years of Heritage</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-title">India's Finest Jewels,<br>At Your Departure Gate</h2>
+      <p>Jewels of India is Goa's most celebrated airport jewelry boutique, proudly located inside Dabolim International Airport. We bring together the finest traditions of Indian goldsmithing, gemology, and contemporary design under one roof.</p>
+      <p>Every piece in our collection tells a story — from the temple-inspired motifs of South India to the Kundan grandeur of Rajasthan, from the delicate filigree of Odisha to the bold Meenakari work of the North.</p>
+      <p>Whether you're a traveler taking home a piece of India, or a connoisseur seeking something extraordinary, we craft memories that last lifetimes.</p>
+      <div class="about-tags">
+        <span class="tag">Certified Hallmarked Gold</span>
+        <span class="tag">BIS Certified</span>
+        <span class="tag">Genuine Gemstones</span>
+        <span class="tag">Duty-Free</span>
+        <span class="tag">Gift Packaging</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="sec collections-bg" id="collections">
+  <div class="sec-label">Our Collections</div>
+  <h2 class="sec-title">Handcrafted Legacy</h2>
+  <div class="gold-rule"><div class="gr-diamond"></div></div>
+  <div class="coll-grid">
+    <div class="cc reveal">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=700&q=80" alt="Gold Jewelry">
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-cat">Heritage Series</div>
+        <div class="cc-name">Temple Gold Jewelry</div>
+        <div class="cc-desc">Sacred motifs cast in 22K & 24K gold, inspired by India's ancient temples</div>
+      </div>
+      <div class="cc-border"></div>
+    </div>
+    <div class="cc reveal">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700&q=80" alt="Diamond Jewelry">
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-cat">Luxury Collection</div>
+        <div class="cc-name">Diamond & Precious Stones</div>
+        <div class="cc-desc">Certified diamonds, rubies, emeralds, and sapphires set in exquisite gold</div>
+      </div>
+      <div class="cc-border"></div>
+    </div>
+    <div class="cc reveal">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=700&q=80" alt="Silver Jewelry">
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-cat">Artisan Craft</div>
+        <div class="cc-name">Sterling Silver & Kundan</div>
+        <div class="cc-desc">Hand-enameled Meenakari and Kundan pieces in pure 925 silver</div>
+      </div>
+      <div class="cc-border"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec prod-bg" id="products">
+  <div class="sec-label">What We Offer</div>
+  <h2 class="sec-title">Our Product Range</h2>
+  <div class="gold-rule"><div class="gr-diamond"></div></div>
+  <div class="prod-grid">
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80" alt="Necklaces"><div class="pc-body"><div class="pc-cat">Gold · Silver · Diamond</div><div class="pc-name">Necklaces & Sets</div><div class="pc-desc">Bridal sets, chokers, and long haars in every tradition</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80" alt="Bangles"><div class="pc-body"><div class="pc-cat">Gold · Silver · Kundan</div><div class="pc-name">Bangles & Bracelets</div><div class="pc-desc">Kadas, churi bangles, and stone-set bracelets</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=500&q=80" alt="Earrings"><div class="pc-body"><div class="pc-cat">Jhumkas · Chandbalis · Hoops</div><div class="pc-name">Earrings</div><div class="pc-desc">From delicate studs to elaborate jhumkas and chandbalis</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80" alt="Rings"><div class="pc-body"><div class="pc-cat">Gold · Diamond · Gemstone</div><div class="pc-name">Rings</div><div class="pc-desc">Engagement, wedding, and statement rings in every style</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=500&q=80" alt="Pendants"><div class="pc-body"><div class="pc-cat">Religious · Contemporary</div><div class="pc-name">Pendants & Lockets</div><div class="pc-desc">God lockets, evil eye pendants, and modern charms</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="Silver Gifts"><div class="pc-body"><div class="pc-cat">Silver · Gifting</div><div class="pc-name">Silver Artifacts & Gifts</div><div class="pc-desc">Idols, utility items, and decorative gifts in pure silver</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=500&q=80" alt="Anklets"><div class="pc-body"><div class="pc-cat">Gold · Silver</div><div class="pc-name">Anklets & Payal</div><div class="pc-desc">Traditional and contemporary ankle jewelry in gold & silver</div></div></div>
+    <div class="pc reveal"><img class="pc-img" src="https://images.unsplash.com/photo-1586104195538-050b9f74f58e?w=500&q=80" alt="Hair Jewelry"><div class="pc-body"><div class="pc-cat">Bridal · Everyday</div><div class="pc-name">Maangtika & Hair Jewelry</div><div class="pc-desc">Bridal maangtikas, passa, and decorative hair pins</div></div></div>
+  </div>
+</section>
+
+<!-- AIRPORT -->
+<section class="airport" id="visit">
+  <div class="airport-inner reveal">
+    <div class="airport-icon">✈️</div>
+    <h2>Located Inside Goa's Dabolim Airport</h2>
+    <p>Find us in the departure terminal of Goa's Dabolim International Airport. Whether you're heading home or abroad, carry a piece of India with you. Our boutique is open through all flight hours — no rush, we're here when you are.</p>
+    <div class="airport-pills">
+      <span class="pill">✈ Departure Terminal</span>
+      <span class="pill">⏰ All Flight Hours</span>
+      <span class="pill">🛡 Hallmarked & Certified</span>
+      <span class="pill">🎁 Luxury Gift Packaging</span>
+      <span class="pill">💳 All Cards Accepted</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec why-bg">
+  <div class="sec-label">Why Choose Us</div>
+  <h2 class="sec-title">The Jewels of India Difference</h2>
+  <div class="gold-rule"><div class="gr-diamond"></div></div>
+  <div class="why-grid">
+    <div class="wc reveal"><div class="wc-icon">🏅</div><h3>BIS Hallmarked</h3><p>Every gold piece is BIS hallmarked and certified for purity. We never compromise on quality.</p></div>
+    <div class="wc reveal"><div class="wc-icon">💎</div><h3>Certified Gemstones</h3><p>Diamonds and precious stones come with authenticity certificates from recognized gemological labs.</p></div>
+    <div class="wc reveal"><div class="wc-icon">🤝</div><h3>Trusted Since 2013</h3><p>Over a decade of serving thousands of travelers and jewelry lovers across India and the world.</p></div>
+    <div class="wc reveal"><div class="wc-icon">🎁</div><h3>Luxury Packaging</h3><p>Every purchase is wrapped in our signature gift packaging, perfect for gifting or keepsaking.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="contact">
+  <div class="cta-inner reveal">
+    <div class="sec-label">Get In Touch</div>
+    <h2>Begin Your Journey Into Indian Jewelry</h2>
+    <p>Visit us at Goa Airport or reach out to enquire about our collections, custom orders, or wholesale requirements.</p>
+    <div class="cta-btns">
+      <a class="btn-gold" href="tel:08322418888">📞 Call Us Now</a>
+      <a class="btn-outline" href="mailto:info@jewelsofindia.in">✉ Email Enquiry</a>
+    </div>
+    <div class="contact-info">
+      <div class="ci"><div class="ci-dot">📍</div><span>Dabolim International Airport, Goa</span></div>
+      <div class="ci"><div class="ci-dot">📞</div><span>0832-241-8888</span></div>
+      <div class="ci"><div class="ci-dot">⏰</div><span>Open All Flight Hours</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">Jewels of India</div>
+    <div class="f-links">
+      <a href="#about">Our Story</a>
+      <a href="#collections">Collections</a>
+      <a href="#products">Products</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="f-copy">© 2025 Jewels of India · Dabolim International Airport, Goa, India · All Rights Reserved</div>
+</footer>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── MOBILE MENU ──
+const ham = document.getElementById('hamburger');
+const mMenu = document.getElementById('mobile-menu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mMenu.classList.toggle('open');
+  document.body.style.overflow = mMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu(){
+  ham.classList.remove('open');
+  mMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── NAV SCROLL ──
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll',()=>{ navEl.classList.toggle('scrolled', window.scrollY > 60); });
+
+// ── THREE.JS ──
+const canvas = document.getElementById('three-canvas');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 100);
+camera.position.z = 5;
+
+// Floating gems
+const gemGeo = new THREE.OctahedronGeometry(0.06, 0);
+const gems = [];
+const count = window.innerWidth < 480 ? 60 : 120;
+for(let i=0;i<count;i++){
+  const m = new THREE.Mesh(gemGeo, new THREE.MeshBasicMaterial({
+    color: new THREE.Color().setHSL(0.11+Math.random()*.04, .7+Math.random()*.3, .4+Math.random()*.3),
+    wireframe: Math.random() > .4,
+    transparent:true, opacity:.4+Math.random()*.5
+  }));
+  m.position.set((Math.random()-.5)*18,(Math.random()-.5)*12,(Math.random()-.5)*8-2);
+  const s = .4+Math.random()*1.6; m.scale.set(s,s,s);
+  m.userData={rotX:(Math.random()-.5)*.012,rotY:(Math.random()-.5)*.012,rotZ:(Math.random()-.5)*.008,floatSpeed:.3+Math.random()*.7,floatAmp:.08+Math.random()*.14,initY:m.position.y,phase:Math.random()*Math.PI*2};
+  scene.add(m); gems.push(m);
+}
+
+// Central gem + rings
+const bigGem = new THREE.Mesh(new THREE.OctahedronGeometry(.9,1), new THREE.MeshBasicMaterial({color:0xc9a84c,wireframe:true,transparent:true,opacity:.22}));
+bigGem.position.set(2.5,0,0); scene.add(bigGem);
+const bigGem2 = new THREE.Mesh(new THREE.OctahedronGeometry(.7,0), new THREE.MeshBasicMaterial({color:0xe8c97a,wireframe:true,transparent:true,opacity:.35}));
+bigGem2.position.set(2.5,0,0); scene.add(bigGem2);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3,.012,8,80), new THREE.MeshBasicMaterial({color:0xc9a84c,transparent:true,opacity:.35}));
+ring.position.set(2.5,0,0); ring.rotation.x=Math.PI/3; scene.add(ring);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.6,.008,8,80), new THREE.MeshBasicMaterial({color:0xd4aa60,transparent:true,opacity:.2}));
+ring2.position.set(2.5,0,0); ring2.rotation.x=Math.PI/2; ring2.rotation.z=Math.PI/5; scene.add(ring2);
+
+// Stars
+const sv=[]; for(let i=0;i<600;i++) sv.push((Math.random()-.5)*40,(Math.random()-.5)*30,(Math.random()-.5)*20-5);
+const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));
+scene.add(new THREE.Points(sg, new THREE.PointsMaterial({color:0xf0d890,size:.025,transparent:true,opacity:.6})));
+
+// Mouse / touch
+let mx=0, my=0;
+document.addEventListener('mousemove',e=>{ mx=(e.clientX/window.innerWidth-.5)*2; my=-(e.clientY/window.innerHeight-.5)*2; });
+document.addEventListener('touchmove',e=>{
+  const t=e.touches[0];
+  mx=(t.clientX/window.innerWidth-.5)*1.2;
+  my=-(t.clientY/window.innerHeight-.5)*1.2;
+},{passive:true});
+
+let tick=0;
+function animate(){
+  requestAnimationFrame(animate); tick+=.008;
+  bigGem.rotation.y+=.006; bigGem.rotation.x+=.003;
+  bigGem2.rotation.y-=.009; bigGem2.rotation.z+=.004;
+  ring.rotation.y+=.012; ring2.rotation.x+=.008; ring2.rotation.y-=.006;
+  gems.forEach(g=>{const u=g.userData;g.rotation.x+=u.rotX;g.rotation.y+=u.rotY;g.rotation.z+=u.rotZ;g.position.y=u.initY+Math.sin(tick*u.floatSpeed+u.phase)*u.floatAmp;});
+  camera.position.x+=(mx*.6-camera.position.x)*.04;
+  camera.position.y+=(my*.4-camera.position.y)*.04;
+  camera.lookAt(scene.position);
+  renderer.render(scene,camera);
+}
+animate();
+
+// Resize
+window.addEventListener('resize',()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+// ── SCROLL REVEAL ──
+const ro=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*100);ro.unobserve(e.target);}});},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
